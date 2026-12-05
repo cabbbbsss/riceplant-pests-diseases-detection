@@ -58,7 +58,7 @@ def detect_pest_disease(image, conf_threshold=0.5, show_bbox=True):
     return cv2.cvtColor(img, cv2.COLOR_BGR2RGB), detections
 
 # ========================= STREAMLIT UI ========================= #
-st.title("🌾 Rice Pest & Disease Detection")
+st.title("🌾 Rice Plant Pest & Disease Detection")
 st.write("Upload an image of a rice plant to automatically detect pests and diseases.")
 
 # Upload gambar
