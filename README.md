@@ -1,30 +1,30 @@
-# Riceplant Pests and Diseases Detection
+# Rice Plant Pests and Diseases Detection
 
-Aplikasi berbasis web untuk mendeteksi hama dan penyakit pada tanaman padi secara otomatis menggunakan model YOLOv11 dan framework Streamlit.
+A web app that automatically detects pests and diseases on rice plants using a YOLOv11 model and the Streamlit framework.
 
-## 📌 Deskripsi
+## 📌 Description
 
-Aplikasi ini dikembangkan untuk membantu petani, penyuluh pertanian, dan peneliti dalam melakukan identifikasi dini terhadap serangan organisme pengganggu tanaman (OPT) pada padi. Dengan mengunggah gambar daun atau bagian tanaman padi, sistem akan memproses dan menampilkan jenis hama atau penyakit yang terdeteksi beserta tingkat keyakinan (confidence score)-nya.
+This app was built to help farmers, agricultural extension workers, and researchers identify pest and disease attacks on rice plants early. Upload an image of a rice plant's leaf or another part of the plant, and the system will process it and show the detected pest or disease along with its confidence score.
 
-## 🚀 Fitur Utama
+## 🚀 Key Features
 
-- Upload gambar tanaman padi secara langsung dari perangkat pengguna
-- Deteksi otomatis 4 kelas target:
-  - Hama Putih Palsu
-  - Hawar Daun Bakteri
+- Upload rice plant images directly from your device
+- Automatic detection of 4 target classes:
+  - Rice Leaf Folder
+  - Bacterial Leaf Blight
   - Blast
-  - Penggerek Batang (Stem Borer)
-- Pengaturan threshold confidence untuk filter prediksi
-- Opsi untuk menampilkan/menyembunyikan bounding box
-- Download hasil deteksi (gambar dengan anotasi)
+  - Stem Borer
+- Adjustable confidence threshold to filter predictions
+- Option to show or hide bounding boxes
+- Download the detection result (annotated image)
 
-## 🖼️ Tampilan Aplikasi
+## 🖼️ Live App
 
-Aplikasi ini tersedia secara publik dan dapat diakses melalui:
+The app is publicly available at:
 
 🔗 [https://riceplant-pests-diseases-detection.streamlit.app/](https://riceplant-pests-diseases-detection.streamlit.app/)
 
-## 🛠️ Teknologi yang Digunakan
+## 🛠️ Tech Stack
 
 - Python
 - Streamlit
@@ -32,44 +32,50 @@ Aplikasi ini tersedia secara publik dan dapat diakses melalui:
 - Pillow (PIL)
 - Ultralytics YOLOv11
 
-## 📂 Struktur Proyek (Sederhana)
+## 📂 Project Structure
 
-├── deteksi_padi.py # Main script Streamlit
-├── requirements.txt # Daftar dependensi untuk pip
-├── packages.txt # Dependensi sistem (untuk kebutuhan deploy Streamlit Cloud)
-├── README.md # Deskripsi proyek ini
-├── best.pt # File model YOLOv11 hasil training
+```
+├── deteksi_padi.py     # Main Streamlit script
+├── requirements.txt    # pip dependencies
+├── packages.txt        # System dependencies (for Streamlit Cloud deployment)
+├── README.md           # This project description
+├── best.pt             # Trained YOLOv11 model
+```
 
-## ✅ Cara Menjalankan Secara Lokal
+## ✅ Running Locally
 
-1. Clone repository:
+1. Clone the repository:
 	```bash
 	git clone https://github.com/cabbbbsss/riceplant-pests-diseases-detection
 	cd riceplant-pests-diseases-detection
+	```
 
-2. Buat virtual environment (opsional)
+2. Create a virtual environment (optional):
 	```bash
 	python -m venv venv
 	source venv/bin/activate  # Windows: venv\Scripts\activate
+	```
 
 3. Install dependencies:
 	```bash
 	pip install -r requirements.txt
+	```
 
-4. Jalankan aplikasi:
+4. Run the app:
 	```bash
 	streamlit run deteksi_padi.py
+	```
 
-## 📈 Dataset dan Model
+## 📈 Dataset and Model
 
-Model YOLOv11 dilatih menggunakan gabungan data dari:
-- Public dataset Roboflow
-- Dokumentasi Balai Perlindungan Tanaman Pertanian Provinsi Gorontalo
+The YOLOv11 model was trained on combined data from:
+- A public Roboflow dataset
+- Documentation from the Agricultural Plant Protection Center (Balai Perlindungan Tanaman Pertanian) of Gorontalo Province
 
-Model terdiri dari 4 kelas dan telah dioptimalkan menggunakan hyperparameter tuning untuk mencapai akurasi terbaik.
+The model covers 4 classes and was optimized with hyperparameter tuning for the best accuracy.
 
-## 📃 Lisensi
+## 📃 License
 
-Proyek ini dikembangkan untuk tujuan penelitian akademik. Silakan hubungi pengembang untuk penggunaan lebih lanjut.
+This project was developed for academic research purposes. Please contact the developer for any other use.
 
 email: sbrinaslsbla@gmail.com
