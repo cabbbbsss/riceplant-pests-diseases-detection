@@ -15,8 +15,8 @@ model = load_model()
 # ========================= KONFIGURASI ========================= #
 CLASS_LABELS = {
     0: "Blast",
-    1: "Hama Putih Palsu",
-    2: "Hawar Daun Bakteri",
+    1: "Rice Leaf Folder",
+    2: "Bacterial Leaf Blight",
     3: "Stem Borer"
 }
 
@@ -58,54 +58,54 @@ def detect_pest_disease(image, conf_threshold=0.5, show_bbox=True):
     return cv2.cvtColor(img, cv2.COLOR_BGR2RGB), detections
 
 # ========================= STREAMLIT UI ========================= #
-st.title("🌾Deteksi Hama & Penyakit Padi")
-st.write("Upload gambar tanaman padi untuk mendeteksi hama dan penyakit secara otomatis.")
+st.title("🌾 Rice Pest & Disease Detection")
+st.write("Upload an image of a rice plant to automatically detect pests and diseases.")
 
 # Upload gambar
-uploaded_file = st.file_uploader("📤 Unggah Gambar", type=["jpg", "png", "jpeg"])
+uploaded_file = st.file_uploader("📤 Upload Image", type=["jpg", "png", "jpeg"])
 
 # Pilih threshold confidence
 conf_threshold = st.slider(
-    "🎯 Ambang Confidence (tingkat keyakinan model dalam menampilkan deteksi)", 
+    "🎯 Confidence Threshold (how confident the model must be to show a detection)", 
     0.0, 1.0, 0.5, 0.05
 )
 
 # Penjelasan threshold confidence
-with st.expander("ℹ️ Penjelasan Ambang Confidence"):
+with st.expander("ℹ️ About the Confidence Threshold"):
     st.markdown("""
-    Ambang confidence menentukan seberapa yakin model harus merasa sebelum menampilkan hasil deteksi.
+    The confidence threshold sets how sure the model must be before it shows a detection.
 
-    - **Nilai rendah (misal 0.3)**: Model akan menampilkan lebih banyak hasil, tetapi bisa termasuk deteksi yang tidak akurat.
-    - **Nilai tinggi (misal 0.7)**: Hanya hasil yang benar-benar diyakini yang akan ditampilkan, tapi bisa melewatkan beberapa deteksi.
+    - **Low value (e.g. 0.3)**: The model shows more results, but some may be inaccurate.
+    - **High value (e.g. 0.7)**: Only highly confident results are shown, but some detections may be missed.
 
-    💡 **Rekomendasi**: Gunakan nilai antara **0.4 hingga 0.6** untuk hasil yang seimbang.
+    💡 **Recommendation**: Use a value between **0.4 and 0.6** for balanced results.
     """)
 
 
 # Opsi bounding box
-show_bbox = st.checkbox("🖼️ Tampilkan Bounding Box", value=True)
+show_bbox = st.checkbox("🖼️ Show Bounding Boxes", value=True)
 
 if uploaded_file is not None:
     # Tampilkan gambar asli
     image = Image.open(uploaded_file)
-    st.image(image, caption="🖼️ Gambar yang Diunggah", use_container_width=True)
+    st.image(image, caption="🖼️ Uploaded Image", use_container_width=True)
 
     # Jalankan deteksi saat tombol ditekan
-    if st.button("🔍 Deteksi"):
+    if st.button("🔍 Detect"):
         detected_img, detections = detect_pest_disease(image, conf_threshold, show_bbox)
         
         # Tampilkan hasil deteksi
-        st.image(detected_img, caption="✅ Hasil Deteksi", use_container_width=True)
+        st.image(detected_img, caption="✅ Detection Result", use_container_width=True)
         
         # **Tampilkan confidence score dalam tabel**
-        st.subheader("📊 Hasil Deteksi")
+        st.subheader("📊 Detection Results")
         if detections:
             df = pd.DataFrame(detections)
             df.index = df.index + 1
             df.index.name = "No"
             st.table(df)
         else:
-            st.write("❌ Tidak ada objek terdeteksi dengan threshold ini.")
+            st.write("❌ No objects detected at this threshold.")
         
         # Simpan hasil deteksi
         output_path = "detected_image.jpg"
@@ -113,7 +113,7 @@ if uploaded_file is not None:
         
         # Tombol untuk mengunduh gambar hasil deteksi
         with open(output_path, "rb") as file:
-            st.download_button(label="📥 Unduh Hasil Deteksi",
+            st.download_button(label="📥 Download Detection Result",
                                data=file,
-                               file_name="deteksi_padi.jpg",
+                               file_name="rice_detection.jpg",
                                mime="image/jpeg")
